@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/document.schema.json",
+  "version": 2,
+  "title": "Editorial landing",
+  "notes": "The happy path: every built-in block with realistic, well-sized English copy.",
+  "locale": "en-GB",
+  "blocks": [
+    {
+      "type": "hero",
+      "id": "intro",
+      "eyebrow": "Field notes",
+      "title": "The harbour that rebuilt itself in a single summer",
+      "lede": "When the old ferry pier closed, a town of four thousand people turned an empty quay into its busiest street. This is how they did it.",
+      "image": {
+        "src": "media/harbor.svg",
+        "alt": "Fishing boats moored in a calm harbour at dawn",
+        "focus": {
+          "x": 50,
+          "y": 60
+        }
+      },
+      "cta": {
+        "label": "Read the story",
+        "href": "#story"
+      }
+    },
+    {
+      "type": "text",
+      "id": "story",
+      "heading": "A quay with nothing on it",
+      "dropCap": true,
+      "body": "For eleven years the pier was a fenced-off slab of concrete. The council had a plan, a budget and a consultant, and none of them agreed.\n\nThen the fishing co-op asked for **one season** to try something. They brought trestle tables, a coffee cart and a ferry timetable painted on plywood. By August the quay had _thirty-one_ stalls.\n\nThe [full council minutes](https://example.com/minutes) are public, and worth reading for the arguments alone."
+    },
+    {
+      "type": "callout",
+      "id": "note",
+      "tone": "info",
+      "title": "How we reported this",
+      "body": "We spoke to 22 stallholders, two council officers and the co-op chair over three visits between May and September.",
+      "action": {
+        "label": "Our methods",
+        "href": "#methods"
+      }
+    },
+    {
+      "type": "cards",
+      "id": "more",
+      "heading": "More from the coast",
+      "columns": 3,
+      "items": [
+        {
+          "title": "The last net-maker on the north shore",
+          "body": "Forty years of knots, and an apprentice at last.",
+          "tag": "Profile",
+          "image": {
+            "src": "media/fields.svg",
+            "alt": "Green fields running down to the sea"
+          },
+          "href": "#net-maker"
+        },
+        {
+          "title": "What the tide tables don't tell you",
+          "body": "A skipper's guide to reading the water.",
+          "tag": "Guide",
+          "image": {
+            "src": "media/peaks.svg",
+            "alt": "Sea stacks against a pale sky"
+          },
+          "href": "#tides"
+        },
+        {
+          "title": "Night ferry, 23:40",
+          "body": "A photo essay from the crossing nobody takes.",
+          "tag": "Essay",
+          "image": {
+            "src": "media/city.svg",
+            "alt": "Lights of a port town at night"
+          },
+          "href": "#ferry"
+        }
+      ]
+    }
+  ]
+}

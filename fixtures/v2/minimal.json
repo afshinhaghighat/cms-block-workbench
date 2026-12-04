@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schema/document.schema.json",
+  "version": 2,
+  "title": "Bare minimum",
+  "notes": "Only required fields. Defaults fill in alignment, theme, columns and tone; optional slots collapse without gaps.",
+  "blocks": [
+    {
+      "type": "hero",
+      "id": "hero",
+      "title": "Just a title",
+      "image": {
+        "src": "media/press.svg",
+        "alt": ""
+      }
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "body": "One paragraph, no heading."
+    },
+    {
+      "type": "cards",
+      "id": "cards",
+      "withImages": false,
+      "items": [
+        {
+          "title": "One card"
+        },
+        {
+          "title": "Two cards"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "id": "callout",
+      "title": "Just a callout title"
+    }
+  ]
+}
