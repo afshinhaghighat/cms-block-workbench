@@ -1,0 +1,407 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`seeded fixtures > editorial-landing produces stable diagnostics 1`] = `
+{
+  "counts": {
+    "error": 0,
+    "info": 0,
+    "warning": 0,
+  },
+  "diagnostics": [],
+  "ok": true,
+  "statuses": [
+    "hero:valid",
+    "text:valid",
+    "callout:valid",
+    "cards:valid",
+  ],
+}
+`;
+
+exports[`seeded fixtures > legacy-landing produces stable diagnostics 1`] = `
+{
+  "counts": {
+    "error": 0,
+    "info": 1,
+    "warning": 0,
+  },
+  "diagnostics": [
+    {
+      "code": "document/migrated",
+      "hint": "Save the migrated JSON to make the upgrade permanent.",
+      "message": "Upgraded from version 1 to 2: image strings became { src, alt } objects, callout "variant" became "tone", blocks gained ids.",
+      "path": "version",
+      "severity": "info",
+    },
+  ],
+  "ok": true,
+  "statuses": [
+    "hero:valid",
+    "callout:valid",
+    "cards:valid",
+  ],
+}
+`;
+
+exports[`seeded fixtures > long-german-title produces stable diagnostics 1`] = `
+{
+  "counts": {
+    "error": 0,
+    "info": 0,
+    "warning": 15,
+  },
+  "diagnostics": [
+    {
+      "blockIndex": 0,
+      "code": "content/long-word",
+      "hint": "Add a soft hyphen (\\u00AD or &shy;) where it may break. The renderer also hyphenates by document locale.",
+      "message": "“Hintergrundberichterstattung” (28 characters) can overflow narrow screens.",
+      "path": "blocks[0].cta.label",
+      "severity": "warning",
+    },
+    {
+      "blockIndex": 0,
+      "code": "content/over-recommended-length",
+      "hint": "It will still render. Check the preview at mobile width.",
+      "message": "“cta.label” has 32 characters; the design is tuned for 28 or fewer.",
+      "path": "blocks[0].cta.label",
+      "severity": "warning",
+    },
+    {
+      "blockIndex": 0,
+      "code": "content/long-word",
+      "hint": "Add a soft hyphen (\\u00AD or &shy;) where it may break. The renderer also hyphenates by document locale.",
+      "message": "“Verkehrsinfrastrukturfinanzierung” (33 characters) can overflow narrow screens.",
+      "path": "blocks[0].eyebrow",
+      "severity": "warning",
+    },
+    {
+      "blockIndex": 0,
+      "code": "content/over-recommended-length",
+      "hint": "It will still render. Check the preview at mobile width.",
+      "message": "“eyebrow” has 33 characters; the design is tuned for 32 or fewer.",
+      "path": "blocks[0].eyebrow",
+      "severity": "warning",
+    },
+    {
+      "blockIndex": 0,
+      "code": "media/missing",
+      "hint": "Choose an image, or remove the slot if the layout should go without one.",
+      "message": "“image” has no image yet, so a placeholder is shown.",
+      "path": "blocks[0].image",
+      "severity": "warning",
+    },
+    {
+      "blockIndex": 0,
+      "code": "content/long-word",
+      "hint": "Add a soft hyphen (\\u00AD or &shy;) where it may break. The renderer also hyphenates by document locale.",
+      "message": "“Grundstücksverkehrsgenehmigungszuständigkeitsübertragungsverordnung” (67 characters) can overflow narrow screens.",
+      "path": "blocks[0].lede",
+      "severity": "warning",
+    },
+    {
+      "blockIndex": 0,
+      "code": "content/long-word",
+      "hint": "Add a soft hyphen (\\u00AD or &shy;) where it may break. The renderer also hyphenates by document locale.",
+      "message": "“Donaudampfschifffahrtsgesellschaftskapitänsmütze” (48 characters) can overflow narrow screens.",
+      "path": "blocks[0].title",
+      "severity": "warning",
+    },
+    {
+      "blockIndex": 0,
+      "code": "content/long-word",
+      "hint": "Add a soft hyphen (\\u00AD or &shy;) where it may break. The renderer also hyphenates by document locale.",
+      "message": "“Rindfleischetikettierungsüberwachungsaufgabenübertragungsdebatte” (64 characters) can overflow narrow screens.",
+      "path": "blocks[0].title",
+      "severity": "warning",
+    },
+    {
+      "blockIndex": 0,
+      "code": "content/over-recommended-length",
+      "hint": "It will still render. Check the preview at mobile width.",
+      "message": "“title” has 134 characters; the design is tuned for 72 or fewer.",
+      "path": "blocks[0].title",
+      "severity": "warning",
+    },
+    {
+      "blockIndex": 1,
+      "code": "content/long-word",
+      "hint": "Add a soft hyphen (\\u00AD or &shy;) where it may break. The renderer also hyphenates by document locale.",
+      "message": "“Haftpflichtversicherungsnachweispflichten” (41 characters) can overflow narrow screens.",
+      "path": "blocks[1].body",
+      "severity": "warning",
+    },
+    {
+      "blockIndex": 1,
+      "code": "content/long-word",
+      "hint": "Add a soft hyphen (\\u00AD or &shy;) where it may break. The renderer also hyphenates by document locale.",
+      "message": "“Kraftfahrzeughaftpflichtversicherungsbedingungen” (48 characters) can overflow narrow screens.",
+      "path": "blocks[1].title",
+      "severity": "warning",
+    },
+    {
+      "blockIndex": 2,
+      "code": "content/long-word",
+      "hint": "Add a soft hyphen (\\u00AD or &shy;) where it may break. The renderer also hyphenates by document locale.",
+      "message": "“Bundesausbildungsförderungsgesetz” (33 characters) can overflow narrow screens.",
+      "path": "blocks[2].items[0].title",
+      "severity": "warning",
+    },
+    {
+      "blockIndex": 2,
+      "code": "media/missing",
+      "hint": "Choose an image, or remove the slot if the layout should go without one.",
+      "message": "“items[1].image” has no image yet, so a placeholder is shown.",
+      "path": "blocks[2].items[1].image",
+      "severity": "warning",
+    },
+    {
+      "blockIndex": 2,
+      "code": "content/long-word",
+      "hint": "Add a soft hyphen (\\u00AD or &shy;) where it may break. The renderer also hyphenates by document locale.",
+      "message": "“Arbeitsunfähigkeitsbescheinigung” (32 characters) can overflow narrow screens.",
+      "path": "blocks[2].items[1].title",
+      "severity": "warning",
+    },
+    {
+      "blockIndex": 2,
+      "code": "content/long-word",
+      "hint": "Add a soft hyphen (\\u00AD or &shy;) where it may break. The renderer also hyphenates by document locale.",
+      "message": "“Energieeinsparverordnung” (24 characters) can overflow narrow screens.",
+      "path": "blocks[2].items[2].title",
+      "severity": "warning",
+    },
+  ],
+  "ok": true,
+  "statuses": [
+    "hero:warning",
+    "callout:warning",
+    "cards:warning",
+  ],
+}
+`;
+
+exports[`seeded fixtures > malformed-content produces stable diagnostics 1`] = `
+{
+  "counts": {
+    "error": 8,
+    "info": 0,
+    "warning": 2,
+  },
+  "diagnostics": [
+    {
+      "blockIndex": 0,
+      "code": "field/invalid-option",
+      "hint": "Use one of: "start", "center".",
+      "message": "“align” is "right", which is not an allowed option.",
+      "path": "blocks[0].align",
+      "severity": "error",
+    },
+    {
+      "blockIndex": 0,
+      "code": "field/invalid-format",
+      "message": "“cta.href” is not a safe link. Use https://…, /path, #section or mailto:…",
+      "path": "blocks[0].cta.href",
+      "severity": "error",
+    },
+    {
+      "blockIndex": 0,
+      "code": "field/invalid-type",
+      "message": "“lede” should be text, but is a number.",
+      "path": "blocks[0].lede",
+      "severity": "error",
+    },
+    {
+      "blockIndex": 0,
+      "code": "field/too-short",
+      "hint": "Write some text or remove the field if it is optional.",
+      "message": "“title” is empty.",
+      "path": "blocks[0].title",
+      "severity": "error",
+    },
+    {
+      "blockIndex": 1,
+      "code": "field/unknown-key",
+      "hint": "Did you mean “dropCap”?",
+      "message": "“dropcap” is not a field of text blocks and is ignored.",
+      "path": "blocks[1].dropcap",
+      "severity": "warning",
+    },
+    {
+      "blockIndex": 2,
+      "code": "field/invalid-option",
+      "hint": "Use one of: 2, 3, 4.",
+      "message": "“columns” is 5, which is not an allowed option.",
+      "path": "blocks[2].columns",
+      "severity": "error",
+    },
+    {
+      "blockIndex": 2,
+      "code": "field/too-few",
+      "message": "“items” needs at least 1 item.",
+      "path": "blocks[2].items",
+      "severity": "error",
+    },
+    {
+      "blockIndex": 3,
+      "code": "block/duplicate-id",
+      "hint": "Ids must be unique on a page.",
+      "message": "The id “body” is already used by block 2.",
+      "path": "blocks[3].id",
+      "severity": "warning",
+    },
+    {
+      "blockIndex": 3,
+      "code": "field/invalid-option",
+      "hint": "Use one of: "info", "success", "warning", "danger".",
+      "message": "“tone” is "urgent", which is not an allowed option.",
+      "path": "blocks[3].tone",
+      "severity": "error",
+    },
+    {
+      "blockIndex": 4,
+      "code": "block/not-object",
+      "message": "Block 5 is text, not an object.",
+      "path": "blocks[4]",
+      "severity": "error",
+    },
+  ],
+  "ok": false,
+  "statuses": [
+    "hero:invalid",
+    "text:warning",
+    "cards:invalid",
+    "callout:invalid",
+    "∅:invalid",
+    "callout:valid",
+  ],
+}
+`;
+
+exports[`seeded fixtures > minimal produces stable diagnostics 1`] = `
+{
+  "counts": {
+    "error": 0,
+    "info": 0,
+    "warning": 0,
+  },
+  "diagnostics": [],
+  "ok": true,
+  "statuses": [
+    "hero:valid",
+    "text:valid",
+    "cards:valid",
+    "callout:valid",
+  ],
+}
+`;
+
+exports[`seeded fixtures > missing-media produces stable diagnostics 1`] = `
+{
+  "counts": {
+    "error": 0,
+    "info": 0,
+    "warning": 4,
+  },
+  "diagnostics": [
+    {
+      "blockIndex": 0,
+      "code": "media/missing",
+      "hint": "Choose an image, or remove the slot if the layout should go without one.",
+      "message": "“image” has no image yet, so a placeholder is shown.",
+      "path": "blocks[0].image",
+      "severity": "warning",
+    },
+    {
+      "blockIndex": 1,
+      "code": "media/missing",
+      "hint": "Choose an image, or remove the slot if the layout should go without one.",
+      "message": "“items[2].image” has no image yet, so a placeholder is shown.",
+      "path": "blocks[1].items[2].image",
+      "severity": "warning",
+    },
+    {
+      "blockIndex": 1,
+      "code": "media/missing-alt",
+      "hint": "Describe the image for screen readers, or set alt to "" if it is purely decorative.",
+      "message": "The image in “items[3].image” has no alt text.",
+      "path": "blocks[1].items[3].image.alt",
+      "severity": "warning",
+    },
+    {
+      "blockIndex": 1,
+      "code": "media/insecure",
+      "message": "The image in “items[3].image” is served over http and may be blocked on https pages.",
+      "path": "blocks[1].items[3].image.src",
+      "severity": "warning",
+    },
+  ],
+  "ok": true,
+  "statuses": [
+    "hero:warning",
+    "cards:warning",
+  ],
+}
+`;
+
+exports[`seeded fixtures > rtl-arabic produces stable diagnostics 1`] = `
+{
+  "counts": {
+    "error": 0,
+    "info": 0,
+    "warning": 0,
+  },
+  "diagnostics": [],
+  "ok": true,
+  "statuses": [
+    "hero:valid",
+    "text:valid",
+    "callout:valid",
+  ],
+}
+`;
+
+exports[`seeded fixtures > unknown-block produces stable diagnostics 1`] = `
+{
+  "counts": {
+    "error": 3,
+    "info": 0,
+    "warning": 0,
+  },
+  "diagnostics": [
+    {
+      "blockIndex": 1,
+      "code": "block/unknown-type",
+      "hint": "Available blocks: hero, text, cards, callout.",
+      "message": "There is no “testimonial” block. It is skipped and the rest of the page still renders.",
+      "path": "blocks[1].type",
+      "severity": "error",
+    },
+    {
+      "blockIndex": 3,
+      "code": "block/unknown-type",
+      "hint": "Did you mean “callout”?",
+      "message": "There is no “calout” block. It is skipped and the rest of the page still renders.",
+      "path": "blocks[3].type",
+      "severity": "error",
+    },
+    {
+      "blockIndex": 4,
+      "code": "block/missing-type",
+      "hint": "Set "type" to one of: hero, text, cards, callout.",
+      "message": "Block 5 has no "type".",
+      "path": "blocks[4].type",
+      "severity": "error",
+    },
+  ],
+  "ok": false,
+  "statuses": [
+    "hero:valid",
+    "testimonial:unknown",
+    "text:valid",
+    "calout:unknown",
+    "∅:unknown",
+    "callout:valid",
+  ],
+}
+`;
