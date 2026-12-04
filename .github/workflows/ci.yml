@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Validate the seeded fixtures with the CLI
+        run: |
+          node dist/cli.js fixtures/v2/editorial-landing.json fixtures/v2/minimal.json fixtures/v2/rtl-arabic.json fixtures/v1/legacy-landing.json
+          # The broken fixtures must fail.
+          ! node dist/cli.js fixtures/v2/unknown-block.json fixtures/v2/malformed-content.json
+      - name: Quickstart from the README
+        run: |
+          node examples/quickstart.mjs | tee quickstart.txt
+          grep -q "#1 testimonial → unknown" quickstart.txt
+      - name: Install smoke test in a clean consumer
+        run: npm run smoke
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run demo:build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e -- --trace off
