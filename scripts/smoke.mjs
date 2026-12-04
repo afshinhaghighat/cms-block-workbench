@@ -7,8 +7,9 @@ import { join, resolve } from 'node:path';
 
 const run = (cmd, cwd) => execSync(cmd, { cwd, stdio: ['ignore', 'pipe', 'inherit'] }).toString().trim();
 const root = resolve('.');
-// The library is already built; skip `prepare` so its build logs don't end up in the JSON output.
-const tarball = resolve(JSON.parse(run('npm pack --json --silent --ignore-scripts', root))[0].filename);
+// `npm pack` runs the `prepare` build first, and its logs share stdout with the JSON report.
+const packOutput = run('npm pack --json', root);
+const tarball = resolve(JSON.parse(packOutput.slice(packOutput.search(/^\[/m)))[0].filename);
 const dir = mkdtempSync(join(tmpdir(), 'cbw-smoke-'));
 
 try {
