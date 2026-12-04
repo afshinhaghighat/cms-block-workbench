@@ -1,0 +1,306 @@
+---
+import Base from '../layouts/Base.astro';
+import Workbench from '../components/Workbench';
+import { BlockPage } from '../../../src/react/index';
+import { DIAGNOSTIC_CODES, defaultRegistry, validateDocument } from '../../../src/index';
+import { fixtures, getFixture } from '../../../src/fixtures';
+import { components as quoteComponents, quoteDocument, registry as quoteRegistry } from '../lib/quote-block';
+import { cliOutput } from '../lib/terminal';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const resolveMedia = (src: string) => (/^(https?:|data:|\/)/.test(src) ? src : base + src);
+
+const landing = getFixture('editorial-landing')!.document;
+const results = fixtures.map((f) => ({ fixture: f, result: validateDocument(f.document) }));
+const codeCount = Object.keys(DIAGNOSTIC_CODES).length;
+
+const groups = [
+  { title: 'Document & JSON', prefix: ['json/', 'document/'] },
+  { title: 'Blocks', prefix: ['block/'] },
+  { title: 'Fields', prefix: ['field/'] },
+  { title: 'Media & editorial content', prefix: ['media/', 'content/'] },
+].map((g) => ({
+  ...g,
+  codes: Object.entries(DIAGNOSTIC_CODES).filter(([code]) => g.prefix.some((p) => code.startsWith(p))),
+}));
+
+const quoteResult = validateDocument(quoteDocument, { registry: quoteRegistry });
+const terminal = cliOutput(['long-german-title', 'unknown-block']);
+
+const features = [
+  { icon: 'M4 4h16v4H4zM4 10h7v10H4zm9 0h7v4h-7zm0 6h7v4h-7z', title: 'Four editorial blocks', text: 'Hero, text, cards and callout, each with a Zod schema, defaults and a React renderer.' },
+  { icon: 'M3 5h18v2H3zm0 6h12v2H3zm0 6h18v2H3z', title: 'Versioned JSON fixtures', text: 'Seeded stress cases live in fixtures/v1 and v2. Old documents migrate in memory.' },
+  { icon: 'M12 2 1 21h22L12 2Zm1 15h-2v-2h2v2Zm0-4h-2V9h2v4Z', title: 'Stable diagnostics', text: `${codeCount} documented codes with editor-friendly messages, hints and JSON paths.` },
+  { icon: 'M4 6h10v12H4zM16 9h4v9h-4z', title: 'Two widths at once', text: 'Container queries render the same markup as phone and desktop side by side.' },
+  { icon: 'M21 5v14H3V5h18Zm-2 2H5v10h14V7Zm-4.5 5.5-3 3.9-2.1-2.6L6.5 16h11l-3-3.5Z', title: 'Visible fallbacks', text: 'Unknown blocks, bad content, missing media and crashes get placeholders, never a blank page.' },
+  { icon: 'M8 3a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1v-2H8v-5a2 2 0 0 0-2-2 2 2 0 0 0 2-2V5h1V3H8Zm8 0a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1v-2h1v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5h-1V3h1Z', title: 'CLI, JSON Schema, Storybook', text: 'Validate fixtures in CI, get autocompletion in VS Code, browse every block in Storybook.' },
+];
+---
+<Base
+  title="CMS Block Workbench · Preview editorial blocks against real content stress cases"
+  description="Zod schemas, versioned JSON fixtures, stable editor-facing diagnostics and a React renderer with visible fallbacks for unknown blocks, malformed content and missing media."
+>
+  <section class="landing">
+    <div class="wrap landing__grid">
+      <div>
+        <p class="kicker">Open source · React · Astro · Zod</p>
+        <h1>Proof every block <em>before</em> it goes to press.</h1>
+        <p class="lead">
+          CMS Block Workbench validates page-builder content with Zod, renders it with the same React components you ship, and shows editors
+          clear, stable diagnostics when a German headline overflows, an image is missing or a block type doesn’t exist.
+        </p>
+        <div class="install" data-copy="npm install @afshinhaghighat/cms-block-workbench zod react">
+          <span>npm install @afshinhaghighat/cms-block-workbench</span>
+          <button type="button" data-copy-btn>Copy</button>
+        </div>
+        <div class="landing__actions">
+          <a class="btn btn--primary" href="#workbench">Open the workbench</a>
+          <a class="btn btn--ghost" href={`${base}case-study/`}>Read the case study</a>
+          <a class="btn btn--ghost" href="https://github.com/afshinhaghighat/cms-block-workbench">GitHub</a>
+        </div>
+        <ul class="stats">
+          <li><strong>4</strong>built-in blocks</li>
+          <li><strong>{fixtures.length}</strong>seeded fixtures</li>
+          <li><strong>{codeCount}</strong>diagnostic codes</li>
+          <li><strong>2</strong>widths, one renderer</li>
+        </ul>
+      </div>
+      <div class="proof" aria-hidden="true">
+        <div class="proof__sheet proof__sheet--desktop">
+          <div class="proof__scale" style="width:1280px;transform:scale(.45)">
+            <BlockPage document={landing} mode="published" resolveMedia={resolveMedia} />
+          </div>
+        </div>
+        <div class="proof__sheet proof__sheet--phone">
+          <div class="proof__scale" style="width:375px;transform:scale(.48)">
+            <BlockPage document={getFixture('long-german-title')!.document} resolveMedia={resolveMedia} />
+          </div>
+        </div>
+        <div class="proof__stamp">Proofed</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" style="padding-block:2.5rem">
+    <div class="wrap">
+      <ul class="features">
+        {features.map((f) => (
+          <li class="feature">
+            <span class="feature__icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d={f.icon} /></svg></span>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="workbench">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">The workbench</p>
+        <h2 class="h2">Choose a fixture, edit the JSON, check both widths.</h2>
+        <p class="lead">
+          Everything below runs in your browser on the published package code. Edits are validated on every keystroke and kept in this browser.
+          Click a block in either preview, a block in the outline or a diagnostic to jump between source and output.
+        </p>
+      </div>
+      <Workbench client:load />
+    </div>
+  </section>
+
+  <section class="section section--tint" id="stress-cases">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Seeded stress cases</p>
+        <h2 class="h2">Eight fixtures, rendered at build time by the same renderer.</h2>
+        <p class="lead">
+          These previews are server-rendered by Astro with the package’s React components at 375px. The counts come from running the validator
+          on each file during the build.
+        </p>
+      </div>
+      <div class="gallery">
+        {results.map(({ fixture, result }) => (
+          <article class="fixture-card">
+            <div class="fixture-card__preview">
+              <div class="fixture-card__scale">
+                <BlockPage result={result} resolveMedia={resolveMedia} />
+              </div>
+            </div>
+            <div class="fixture-card__body">
+              <span class={`fixture-card__kind fixture-card__kind--${fixture.kind}`}>{fixture.kind} · v{fixture.version}</span>
+              <h3>{fixture.title}</h3>
+              <p>{fixture.notes}</p>
+              <div class="counts">
+                {result.counts.error > 0 && <span class="count count--error">{result.counts.error} errors</span>}
+                {result.counts.warning > 0 && <span class="count count--warning">{result.counts.warning} warnings</span>}
+                {result.counts.info > 0 && <span class="count count--info">{result.counts.info} notes</span>}
+                {result.diagnostics.length === 0 && <span class="count count--ok">clean</span>}
+                <span class="count">{result.blocks.length} blocks</span>
+              </div>
+              <a class="fixture-card__open" href={`?fixture=${fixture.slug}#workbench`} data-load-fixture={fixture.slug}>Open in workbench →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="diagnostics">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Diagnostics</p>
+        <h2 class="h2">{codeCount} codes that never change meaning.</h2>
+        <p class="lead">
+          Every problem has a stable code, a severity, a JSON path and a sentence written for editors, not developers. Messages don’t reuse Zod’s
+          wording, so they stay the same when Zod updates. Errors replace a block with a fallback; warnings render the block with a hint.
+        </p>
+      </div>
+      <div class="code-groups">
+        {groups.map((g) => (
+          <div class="codes-wrap">
+            <table class="codes">
+              <thead>
+                <tr><th colspan="2">{g.title}</th></tr>
+              </thead>
+              <tbody>
+                {g.codes.map(([code, meta]) => (
+                  <tr>
+                    <td><span class={`sev sev--${meta.severity}`}>{meta.severity}</span></td>
+                    <td><code>{code}</code><br /><span style="color:var(--ink-2);font-size:.88rem">{meta.summary}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="register">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Extend it</p>
+        <h2 class="h2">Register a new block in three steps.</h2>
+        <p class="lead">
+          A block is a Zod schema plus a React component. Registries are immutable, so adding a block for one site never changes the default set.
+          Here is a pull-quote block, validated and rendered live on this page.
+        </p>
+      </div>
+      <div class="split">
+        <pre class="codeblock"><code><span class="k">import</span> {'{'} defaultRegistry, defineBlock {'}'} <span class="k">from</span> <span class="s">'@afshinhaghighat/cms-block-workbench'</span>;
+<span class="k">import</span> {'{'} BlockPage, defaultComponents {'}'} <span class="k">from</span> <span class="s">'@afshinhaghighat/cms-block-workbench/react'</span>;
+<span class="k">import</span> {'{'} z {'}'} <span class="k">from</span> <span class="s">'zod'</span>;
+
+<span class="c">// 1. Describe the content</span>
+<span class="k">const</span> quoteBlock = <span class="f">defineBlock</span>({'{'}
+  type: <span class="s">'quote'</span>,
+  label: <span class="s">'Pull quote'</span>,
+  schema: z.<span class="f">object</span>({'{'}
+    text: z.<span class="f">string</span>().<span class="f">min</span>(1).<span class="f">max</span>(280),
+    cite: z.<span class="f">string</span>().<span class="f">max</span>(80).<span class="f">optional</span>(),
+    accent: z.<span class="f">boolean</span>().<span class="f">default</span>(<span class="k">true</span>),
+  {'}'}),
+  example: {'{'} text: <span class="s">'Content is a product.'</span> {'}'},
+  textFields: (d) =&gt; [{'{'} path: <span class="s">'text'</span>, value: d.text, recommendedMax: 160 {'}'}],
+{'}'});
+
+<span class="c">// 2. Render it</span>
+<span class="k">function</span> <span class="f">QuoteBlock</span>({'{'} data, block {'}'}) {'{'}
+  <span class="k">return</span> &lt;figure id={'{'}block.id{'}'}&gt;&lt;blockquote&gt;{'{'}data.text{'}'}&lt;/blockquote&gt;&lt;/figure&gt;;
+{'}'}
+
+<span class="c">// 3. Register both</span>
+<span class="k">const</span> registry = defaultRegistry.<span class="f">with</span>(quoteBlock);
+&lt;<span class="f">BlockPage</span> document={'{'}doc{'}'} registry={'{'}registry{'}'}
+  components={'{'}{'{'} ...defaultComponents, quote: QuoteBlock {'}'}{'}'} /&gt;</code></pre>
+        <div class="live-frame">
+          <div class="live-frame__bar">
+            <span>Live: three quote blocks</span>
+            <span>
+              {quoteResult.counts.error} error · {quoteResult.counts.warning} warning
+            </span>
+          </div>
+          <BlockPage result={quoteResult} registry={quoteRegistry} components={quoteComponents} resolveMedia={resolveMedia} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cli">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <p class="kicker">In CI</p>
+          <h2 class="h2">The same checks, from the command line.</h2>
+          <p class="lead">
+            The package ships a <code>cms-block-workbench</code> binary. Point it at your fixtures or exported CMS content; it exits with 1 on
+            errors (or on warnings with <code>--strict</code>) and prints JSON with <code>--json</code>. The output on the right was produced by
+            the CLI formatter during this site’s build.
+          </p>
+          <p class="lead" style="margin-top:1rem">
+            For editors, a generated <a href="https://github.com/afshinhaghighat/cms-block-workbench/blob/main/schema/document.schema.json">JSON Schema</a>
+            gives autocompletion and inline errors in VS Code. Each fixture points at it with <code>"$schema"</code>.
+          </p>
+          <div class="landing__actions">
+            <a class="btn btn--primary" href={`${base}docs/`}>Read the docs</a>
+            <a class="btn btn--ghost" href={`${base}storybook/`}>Browse Storybook</a>
+          </div>
+        </div>
+        <div class="terminal" role="img" aria-label="Terminal output of the CLI">
+          <div class="terminal__bar"><span></span><span></span><span></span></div>
+          <pre set:html={terminal} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style is:global>
+    .demo-quote {
+      margin: 0;
+      padding: 1.4rem 1.6rem;
+      border-radius: 14px;
+      background: var(--cbw-surface);
+      border: 1px solid var(--cbw-rule);
+    }
+    .demo-quote--accent {
+      border-inline-start: 6px solid var(--cbw-accent);
+    }
+    .demo-quote blockquote {
+      margin: 0;
+      font-family: var(--cbw-font-display);
+      font-size: clamp(1.3rem, 1rem + 2cqi, 1.9rem);
+      font-style: italic;
+      line-height: 1.25;
+    }
+    .demo-quote figcaption {
+      margin-top: 0.7rem;
+      font-family: var(--cbw-font-ui);
+      color: var(--cbw-ink-soft);
+      font-size: 0.9rem;
+    }
+  </style>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-btn]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const value = btn.closest<HTMLElement>('[data-copy]')?.dataset.copy ?? '';
+        try {
+          await navigator.clipboard.writeText(value);
+          btn.textContent = 'Copied';
+          setTimeout(() => (btn.textContent = 'Copy'), 1600);
+        } catch {
+          btn.textContent = 'Select & copy';
+        }
+      });
+    });
+    document.querySelectorAll<HTMLAnchorElement>('[data-load-fixture]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.dispatchEvent(new CustomEvent('cbw:load-fixture', { detail: a.dataset.loadFixture }));
+        document.getElementById('workbench')?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</Base>
