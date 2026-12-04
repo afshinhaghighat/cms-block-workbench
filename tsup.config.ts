@@ -10,4 +10,13 @@ export default defineConfig([
     target: 'es2022',
     external: ['react', 'react/jsx-runtime', 'zod'],
   },
+  {
+    entry: { cli: 'src/cli.ts' },
+    format: ['esm'],
+    sourcemap: false,
+    clean: false,
+    target: 'node20',
+    banner: { js: '#!/usr/bin/env node' },
+    external: ['zod'],
+  },
 ]);
