@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/document.schema.json",
+  "version": 2,
+  "title": "Malformed content",
+  "notes": "Wrong types, values outside the allowed options, an empty required title, an empty card list, unknown fields and a duplicate id.",
+  "locale": "en-GB",
+  "blocks": [
+    {
+      "type": "hero",
+      "id": "hero",
+      "title": "",
+      "lede": 42,
+      "align": "right",
+      "cta": {
+        "label": "Go",
+        "href": "javascript:alert(1)"
+      }
+    },
+    {
+      "type": "text",
+      "id": "body",
+      "heading": "This one is fine apart from a typo'd field",
+      "body": "Valid blocks keep rendering even when their neighbours are broken.",
+      "dropcap": true
+    },
+    {
+      "type": "cards",
+      "id": "grid",
+      "columns": 5,
+      "items": []
+    },
+    {
+      "type": "callout",
+      "id": "body",
+      "tone": "urgent",
+      "title": "Duplicate id and an unknown tone"
+    },
+    "just a string",
+    {
+      "type": "callout",
+      "id": "ok",
+      "tone": "danger",
+      "title": "This callout is valid",
+      "body": "And it renders between broken blocks."
+    }
+  ]
+}

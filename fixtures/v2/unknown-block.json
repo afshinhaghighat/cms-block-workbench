@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schema/document.schema.json",
+  "version": 2,
+  "title": "Unknown blocks between valid ones",
+  "notes": "A block type from a newer CMS schema, a typo, and a block with no type. Each shows a fallback while the valid blocks around them render.",
+  "locale": "en-GB",
+  "blocks": [
+    {
+      "type": "hero",
+      "id": "hero",
+      "eyebrow": "Release notes",
+      "title": "Version 4.2 is out",
+      "lede": "Faster sync, calmer notifications and a new way to share drafts.",
+      "image": {
+        "src": "media/peaks.svg",
+        "alt": "Mountain range at sunrise"
+      },
+      "theme": "accent"
+    },
+    {
+      "type": "testimonial",
+      "id": "quote",
+      "quote": "We cut our publishing time in half.",
+      "author": "A happy customer"
+    },
+    {
+      "type": "text",
+      "id": "details",
+      "heading": "What changed",
+      "body": "Sync now batches writes, so large documents save **three times faster** on slow connections.\n\nNotifications are grouped by thread."
+    },
+    {
+      "type": "calout",
+      "id": "typo",
+      "tone": "success",
+      "title": "This block type has a typo"
+    },
+    {
+      "id": "no-type",
+      "title": "This block forgot its type"
+    },
+    {
+      "type": "callout",
+      "id": "upgrade",
+      "tone": "success",
+      "title": "Upgrading is automatic",
+      "body": "Restart the app and you're on 4.2."
+    }
+  ]
+}
