@@ -1,0 +1,136 @@
+{
+  "name": "@afshinhaghighat/cms-block-workbench",
+  "version": "1.0.0",
+  "description": "Preview CMS editorial blocks against realistic content stress cases. Zod schemas, versioned JSON fixtures, stable editor-facing diagnostics and a React renderer with visible fallbacks for unknown blocks, malformed content and missing media.",
+  "keywords": [
+    "cms",
+    "headless-cms",
+    "blocks",
+    "page-builder",
+    "content-modeling",
+    "zod",
+    "schema",
+    "validation",
+    "diagnostics",
+    "fixtures",
+    "react",
+    "astro",
+    "storybook",
+    "typescript"
+  ],
+  "author": "Afshin Haghighatnia <afshin.hagigat@gmail.com> (https://afshin.dev)",
+  "license": "MIT",
+  "homepage": "https://afshinhaghighat.github.io/cms-block-workbench/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afshinhaghighat/cms-block-workbench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/afshinhaghighat/cms-block-workbench/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "cms-block-workbench": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      },
+      "require": {
+        "types": "./dist/react.d.cts",
+        "default": "./dist/react.cjs"
+      }
+    },
+    "./fixtures": {
+      "import": {
+        "types": "./dist/fixtures.d.ts",
+        "default": "./dist/fixtures.js"
+      },
+      "require": {
+        "types": "./dist/fixtures.d.cts",
+        "default": "./dist/fixtures.cjs"
+      }
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json",
+    "./schema.json": "./schema/document.schema.json"
+  },
+  "files": [
+    "dist",
+    "fixtures",
+    "schema",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup && node scripts/copy-css.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "validate:fixtures": "node dist/cli.js fixtures/v1/*.json fixtures/v2/*.json",
+    "site:dev": "astro dev --root site",
+    "site:build": "astro build --root site",
+    "storybook": "storybook dev -p 6006",
+    "storybook:build": "storybook build -o site/dist/storybook --quiet",
+    "demo:build": "npm run site:build && npm run storybook:build",
+    "smoke": "node scripts/smoke.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "schema": "node scripts/gen-schema.mjs",
+    "site:serve": "node scripts/serve.mjs 4321",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@playwright/test": "^1.63.0",
+    "@storybook/addon-docs": "^11.0.2",
+    "@storybook/react-vite": "^11.0.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "astro": "^7.4.14",
+    "jsdom": "^27.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^11.0.2",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
