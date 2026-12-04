@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/document.schema.json",
+  "version": 2,
+  "title": "Long German title + missing image",
+  "notes": "German compound nouns overflow narrow columns, and the hero image has not been chosen yet. The page must still lay out cleanly at 375px.",
+  "locale": "de-DE",
+  "blocks": [
+    {
+      "type": "hero",
+      "id": "aufmacher",
+      "eyebrow": "Verkehrsinfrastrukturfinanzierung",
+      "title": "Donaudampfschifffahrtsgesellschaftskapitänsmütze: Warum die Rindfleischetikettierungsüberwachungsaufgabenübertragungsdebatte nie endet",
+      "lede": "Die Grundstücksverkehrsgenehmigungszuständigkeitsübertragungsverordnung wurde 2013 aufgehoben. Ihre Nachfolgerin ist kaum kürzer, und die Redaktion muss beide Titel auf einem Telefon unterbringen.",
+      "image": {
+        "src": "",
+        "alt": ""
+      },
+      "cta": {
+        "label": "Zur Hintergrundberichterstattung",
+        "href": "#hintergrund"
+      }
+    },
+    {
+      "type": "callout",
+      "id": "hinweis",
+      "tone": "warning",
+      "title": "Kraftfahrzeughaftpflichtversicherungsbedingungen geändert",
+      "body": "Ab dem 1. Januar gelten neue **Haftpflichtversicherungsnachweispflichten** für alle Fahrzeughalterinnen und Fahrzeughalter."
+    },
+    {
+      "type": "cards",
+      "id": "weiterlesen",
+      "heading": "Weiterlesen",
+      "columns": 3,
+      "items": [
+        {
+          "title": "Bundesausbildungsförderungsgesetz",
+          "body": "Was sich beim BAföG ändert.",
+          "tag": "Erklärstück",
+          "image": {
+            "src": "media/fields.svg",
+            "alt": "Felder"
+          },
+          "href": "#bafoeg"
+        },
+        {
+          "title": "Arbeitsunfähigkeitsbescheinigung",
+          "body": "Die elektronische Krankmeldung im Alltag.",
+          "tag": "Ratgeber",
+          "image": null,
+          "href": "#au"
+        },
+        {
+          "title": "Energieeinsparverordnung",
+          "tag": "Hintergrund",
+          "image": {
+            "src": "media/city.svg",
+            "alt": "Stadt"
+          },
+          "href": "#enev"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/document.schema.json",
+  "version": 2,
+  "title": "Missing and broken media",
+  "notes": "An empty hero image, a card without an image, a URL that 404s, an image without alt text and one served over http.",
+  "locale": "en-US",
+  "blocks": [
+    {
+      "type": "hero",
+      "id": "hero",
+      "eyebrow": "Product update",
+      "title": "Spring collection, minus the photos",
+      "lede": "The shoot was delayed. The page ships anyway, and editors can see exactly which slots still need images.",
+      "image": null,
+      "cta": {
+        "label": "Browse the collection",
+        "href": "/collection"
+      },
+      "theme": "ink"
+    },
+    {
+      "type": "cards",
+      "id": "products",
+      "heading": "New this week",
+      "columns": 4,
+      "items": [
+        {
+          "title": "Linen overshirt",
+          "body": "Washed sand.",
+          "tag": "€89",
+          "image": {
+            "src": "media/fields.svg",
+            "alt": "Folded linen overshirt"
+          },
+          "href": "#overshirt"
+        },
+        {
+          "title": "Canvas tote",
+          "body": "Image URL returns 404.",
+          "tag": "€35",
+          "image": {
+            "src": "media/does-not-exist.jpg",
+            "alt": "Canvas tote bag"
+          },
+          "href": "#tote"
+        },
+        {
+          "title": "Wool beanie",
+          "body": "No image chosen yet.",
+          "tag": "€29",
+          "href": "#beanie"
+        },
+        {
+          "title": "Field notebook",
+          "body": "Alt text forgotten, served over http.",
+          "tag": "€12",
+          "image": {
+            "src": "http://example.com/notebook.svg"
+          },
+          "href": "#notebook"
+        }
+      ]
+    }
+  ]
+}

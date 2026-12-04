@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schema/document.schema.json",
+  "version": 2,
+  "title": "Right-to-left (Arabic)",
+  "notes": "Arabic copy with dir=rtl. Layout uses logical properties, so alignment, drop caps and card order mirror correctly.",
+  "locale": "ar",
+  "dir": "rtl",
+  "blocks": [
+    {
+      "type": "hero",
+      "id": "hero",
+      "eyebrow": "ثقافة",
+      "title": "مكتبة الحي التي لا تغلق أبوابها",
+      "lede": "في زاوية صغيرة من المدينة القديمة، يتبادل الجيران الكتب منذ عشرين عامًا دون أن يدفع أحد شيئًا.",
+      "image": {
+        "src": "media/desert.svg",
+        "alt": "كثبان رملية عند الغروب"
+      },
+      "cta": {
+        "label": "اقرأ القصة",
+        "href": "#story"
+      }
+    },
+    {
+      "type": "text",
+      "id": "story",
+      "heading": "بداية متواضعة",
+      "dropCap": true,
+      "body": "بدأ كل شيء برف واحد وضعه صاحب المقهى قرب الباب.\n\nاليوم تضم المكتبة أكثر من **ثلاثة آلاف** كتاب، ويديرها متطوعون من الحي."
+    },
+    {
+      "type": "callout",
+      "id": "visit",
+      "tone": "success",
+      "title": "مفتوحة كل يوم",
+      "body": "من التاسعة صباحًا حتى منتصف الليل."
+    }
+  ]
+}
