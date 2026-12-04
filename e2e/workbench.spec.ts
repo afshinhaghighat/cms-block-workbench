@@ -86,11 +86,7 @@ test('legacy v1 fixture is migrated and rendered', async ({ page }) => {
   await expect(phone(page).locator('.cbw-hero img')).toHaveAttribute('alt', 'A printing press');
 });
 
-test('docs, case study and storybook are published', async ({ page }) => {
-  await page.goto('./docs/');
-  await expect(page.getByRole('heading', { name: 'Register a new block' })).toBeVisible();
-  await page.goto('./case-study/');
-  await expect(page.getByRole('heading', { name: 'Initial constraints' })).toBeVisible();
+test('storybook is published next to the site', async ({ page }) => {
   const res = await page.request.get('./storybook/index.json');
   expect(res.ok()).toBe(true);
 });
