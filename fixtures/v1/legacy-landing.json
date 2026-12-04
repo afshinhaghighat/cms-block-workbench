@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "title": "Legacy v1 document",
+  "notes": "Written for format version 1: image URLs as strings with imageAlt, callout \"variant\" instead of \"tone\", and no block ids. It is migrated in memory before validation.",
+  "locale": "en-GB",
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "Our 2019 landing page, still going strong",
+      "lede": "This content predates block ids and image objects.",
+      "image": "media/press.svg",
+      "imageAlt": "A printing press"
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "title": "Migrated automatically",
+      "body": "The workbench upgrades this document to version 2 before validating it."
+    },
+    {
+      "type": "cards",
+      "columns": 2,
+      "items": [
+        { "title": "Archive", "image": "media/city.svg", "imageAlt": "City at night", "href": "/archive" },
+        { "title": "About", "image": "media/fields.svg", "imageAlt": "Fields", "href": "/about" }
+      ]
+    }
+  ]
+}
