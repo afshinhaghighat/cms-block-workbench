@@ -90,3 +90,10 @@ test('storybook is published next to the site', async ({ page }) => {
   const res = await page.request.get('./storybook/index.json');
   expect(res.ok()).toBe(true);
 });
+
+test('docs and case study pages are published', async ({ page }) => {
+  await page.goto('./docs/');
+  await expect(page.getByRole('heading', { name: 'Register a new block' })).toBeVisible();
+  await page.goto('./case-study/');
+  await expect(page.getByRole('heading', { name: 'Initial constraints' })).toBeVisible();
+});

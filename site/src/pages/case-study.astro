@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import { Content, getHeadings } from '../../../docs/case-study.md';
+import { BlockPage } from '../../../src/react/index';
+import { DIAGNOSTIC_CODES, validateDocument } from '../../../src/index';
+import { fixtures, getFixture } from '../../../src/fixtures';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const resolveMedia = (src: string) => (/^(https?:|data:|\/)/.test(src) ? src : base + src);
+const results = fixtures.map((f) => ({ f, r: validateDocument(f.document) }));
+const totals = results.reduce(
+  (acc, { r }) => {
+    acc.blocks += r.blocks.length;
+    acc.diagnostics += r.diagnostics.length;
+    acc.fallbacks += r.blocks.filter((b) => b.status === 'invalid' || b.status === 'unknown').length;
+    return acc;
+  },
+  { blocks: 0, diagnostics: 0, fallbacks: 0 },
+);
+const german = getFixture('long-german-title')!;
+const toc = getHeadings().filter((h) => h.depth === 2);
+const longTitle = (german.document as { blocks: { title: string }[] }).blocks[0]!.title;
+---
+<Base title="Case study · CMS Block Workbench" description="The constraints, the changes and the evidence behind CMS Block Workbench." active="case-study">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Case study</p>
+      <h1>Making editorial blocks fail loudly, locally and kindly.</h1>
+      <p class="lead">Why a block workbench, what it had to guarantee, what changed while building it, and how the repository proves it.</p>
+      <div class="evidence">
+        <div><strong>{fixtures.length}</strong><span>seeded fixtures (v1 and v2)</span></div>
+        <div><strong>{totals.blocks}</strong><span>blocks across all fixtures</span></div>
+        <div><strong>{totals.diagnostics}</strong><span>diagnostics, all snapshotted</span></div>
+        <div><strong>{totals.fallbacks}</strong><span>blocks replaced by fallbacks</span></div>
+        <div><strong>{Object.keys(DIAGNOSTIC_CODES).length}</strong><span>stable diagnostic codes</span></div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap doc-layout">
+    <aside class="toc">
+      <p>Contents</p>
+      <ol>
+        {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+        <li><a href="#fixtures">Fixture results</a></li>
+      </ol>
+    </aside>
+    <article class="prose">
+      <figure class="figure">
+        <div class="compare">
+          <div class="compare__col">
+            <h4>A naive template, 375px</h4>
+            <div class="compare__phone">
+              <div class="broken-demo">
+                <h1>{longTitle}</h1>
+                <div class="ghost">image: null</div>
+              </div>
+            </div>
+          </div>
+          <div class="compare__col">
+            <h4>Same content in the workbench, 375px</h4>
+            <div class="compare__phone">
+              <div><BlockPage document={german.document} resolveMedia={resolveMedia} inlineWarnings={false} /></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>The long-german-title fixture. Left: a headline with no hyphenation or wrapping rules runs off the screen and the empty image collapses into an unlabeled grey box. Right: the shipped renderer hyphenates by locale, never overflows, and labels the missing image slot.</figcaption>
+      </figure>
+      <Content />
+      <h2 id="fixtures">Fixture results</h2>
+      <p>Produced by <code>validateDocument</code> during this build.</p>
+      <table>
+        <thead><tr><th>Fixture</th><th>Blocks</th><th>Statuses</th><th>Errors</th><th>Warnings</th><th>Notes</th></tr></thead>
+        <tbody>
+          {results.map(({ f, r }) => (
+            <tr>
+              <td><code>v{f.version}/{f.slug}</code></td>
+              <td>{r.blocks.length}</td>
+              <td><code>{r.blocks.map((b) => b.status).join(', ')}</code></td>
+              <td>{r.counts.error}</td>
+              <td>{r.counts.warning}</td>
+              <td>{r.counts.info}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p><a class="btn btn--primary" href={`${base}#workbench`}>Try the fixtures in the workbench</a></p>
+    </article>
+  </div>
+</Base>
