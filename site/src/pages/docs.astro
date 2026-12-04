@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { Content as Reference, getHeadings as refHeadings } from '../../../docs/reference.md';
+import { Content as Workflow, getHeadings as wfHeadings } from '../../../docs/preview-workflow.md';
+import { Content as Registering, getHeadings as regHeadings } from '../../../docs/registering-blocks.md';
+import { Content as Diagnostics, getHeadings as diagHeadings } from '../../../docs/diagnostics.md';
+
+const toc = [...wfHeadings(), ...refHeadings(), ...regHeadings(), ...diagHeadings()].filter((h) => h.depth === 2);
+---
+<Base title="Docs · CMS Block Workbench" description="Document format, block schemas, preview workflow, diagnostics and how to register a new block." active="docs">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Documentation</p>
+      <h1>Schemas, workflow and extending the workbench.</h1>
+      <p class="lead">
+        Everything here also lives in the repository’s <a href="https://github.com/afshinhaghighat/cms-block-workbench/tree/main/docs">docs folder</a>.
+        This page renders those same Markdown files.
+      </p>
+    </div>
+  </section>
+  <div class="wrap doc-layout">
+    <aside class="toc">
+      <p>On this page</p>
+      <ol>
+        {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+      </ol>
+    </aside>
+    <article class="prose">
+      <Workflow />
+      <Reference />
+      <Registering />
+      <Diagnostics />
+    </article>
+  </div>
+</Base>
