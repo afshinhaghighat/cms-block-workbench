@@ -183,7 +183,7 @@
 .wb-btn--accent {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
 }
 
 .wb-btn--accent:hover:not(:disabled) {
@@ -238,7 +238,7 @@
   position: relative;
   display: flex;
   height: 380px;
-  background: #1b1814;
+  background: #0b1220;
 }
 
 .wb-editor__gutter {
@@ -248,10 +248,10 @@
   overflow: hidden;
   text-align: end;
   font: 13px/1.6 var(--font-mono);
-  color: #6d6457;
+  color: #64748b;
   user-select: none;
-  background: #1f1b17;
-  border-inline-end: 1px solid #2f2a23;
+  background: #0f172a;
+  border-inline-end: 1px solid #1e293b;
 }
 
 .wb-editor__gutter span {
@@ -272,16 +272,16 @@
   resize: none;
   outline: none;
   background: transparent;
-  color: #efe6d6;
+  color: #e2e8f0;
   font: 13px/1.6 var(--font-mono);
   white-space: pre;
   overflow: auto;
   tab-size: 2;
-  caret-color: #fb923c;
+  caret-color: #34d399;
 }
 
 .wb-editor__input::selection {
-  background: rgb(249 115 22 / 0.35);
+  background: rgb(16 185 129 / 0.35);
 }
 
 .wb-editor:focus-within {
@@ -645,17 +645,17 @@
   overflow: hidden;
   border-radius: 14px;
   border: 1px solid var(--rule);
-  background: #fbf7ef;
+  background: #f8fafc;
 }
 
 .wb-device--mobile .wb-device__outer {
-  border: 7px solid #1d1a16;
+  border: 7px solid #0f172a;
   border-radius: 30px;
   box-sizing: content-box;
 }
 
 .wb-device--desktop .wb-device__outer {
-  border-top: 26px solid #2a251f;
+  border-top: 26px solid #1e293b;
   position: relative;
 }
 

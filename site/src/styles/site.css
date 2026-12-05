@@ -1,20 +1,21 @@
 :root {
-  --paper: #fbf7ef;
-  --paper-2: #f3ecdf;
+  --paper: #f8fafc;
+  --paper-2: #f1f5f9;
   --card: #ffffff;
-  --ink: #1d1a16;
-  --ink-2: #4a443b;
-  --ink-3: #7a7266;
-  --rule: #e4dccd;
-  --accent: #c2410c;
-  --accent-2: #ea580c;
-  --accent-soft: #fde7da;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --ink-3: #64748b;
+  --rule: #e2e8f0;
+  --accent: #047857;
+  --accent-2: #10b981;
+  --accent-ink: #ffffff;
+  --accent-soft: #d1fae5;
   --violet: #7c3aed;
   --ok: #15803d;
   --warn: #a16207;
   --err: #b91c1c;
   --info: #1d4ed8;
-  --shadow: 0 1px 0 rgb(29 26 22 / 0.04), 0 18px 40px -24px rgb(29 26 22 / 0.35);
+  --shadow: 0 1px 0 rgb(15 23 42 / 0.04), 0 18px 40px -24px rgb(15 23 42 / 0.35);
   --font-display: 'Playfair Display', Georgia, serif;
   --font-body: 'Inter', system-ui, sans-serif;
   --font-ui: 'DM Sans', 'Inter', system-ui, sans-serif;
@@ -24,32 +25,34 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #16130f;
-    --paper-2: #1e1a15;
-    --card: #221e18;
-    --ink: #f3ece0;
-    --ink-2: #cfc5b5;
-    --ink-3: #9a9082;
-    --rule: #3a342b;
-    --accent: #f97316;
-    --accent-2: #fb923c;
-    --accent-soft: #3b2214;
+    --paper: #0b1220;
+    --paper-2: #0f172a;
+    --card: #131c2e;
+    --ink: #e2e8f0;
+    --ink-2: #cbd5e1;
+    --ink-3: #94a3b8;
+    --rule: #233047;
+    --accent: #34d399;
+    --accent-2: #6ee7b7;
+    --accent-ink: #052e22;
+    --accent-soft: #0b3b2e;
     --shadow: 0 1px 0 rgb(0 0 0 / 0.2), 0 18px 40px -24px rgb(0 0 0 / 0.8);
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --paper: #16130f;
-  --paper-2: #1e1a15;
-  --card: #221e18;
-  --ink: #f3ece0;
-  --ink-2: #cfc5b5;
-  --ink-3: #9a9082;
-  --rule: #3a342b;
-  --accent: #f97316;
-  --accent-2: #fb923c;
-  --accent-soft: #3b2214;
+  --paper: #0b1220;
+  --paper-2: #0f172a;
+  --card: #131c2e;
+  --ink: #e2e8f0;
+  --ink-2: #cbd5e1;
+  --ink-3: #94a3b8;
+  --rule: #233047;
+  --accent: #34d399;
+  --accent-2: #6ee7b7;
+  --accent-ink: #052e22;
+  --accent-soft: #0b3b2e;
   --shadow: 0 1px 0 rgb(0 0 0 / 0.2), 0 18px 40px -24px rgb(0 0 0 / 0.8);
   color-scheme: dark;
 }
@@ -581,7 +584,7 @@ kbd {
   color: var(--ink-2);
 }
 
-.fixture-card__kind--stress { background: #fdf4dc; color: #8a5300; }
+.fixture-card__kind--stress { background: #fef9c3; color: #854d0e; }
 .fixture-card__kind--broken { background: #fdeaea; color: #9f1d1d; }
 .fixture-card__kind--legacy { background: #eaf0ff; color: #1e40af; }
 .fixture-card__kind--baseline { background: #e8f6ec; color: #166534; }
@@ -725,31 +728,31 @@ kbd {
   margin: 0;
   padding: 1.2rem 1.3rem;
   border-radius: 16px;
-  background: #1b1814;
-  color: #efe6d6;
+  background: #0b1220;
+  color: #e2e8f0;
   font-size: 0.82rem;
   line-height: 1.65;
   overflow: auto;
-  border: 1px solid #2f2a23;
+  border: 1px solid #1e293b;
 }
 
-.codeblock .k { color: #f59e6b; }
-.codeblock .s { color: #a7d98b; }
-.codeblock .c { color: #8c8273; font-style: italic; }
+.codeblock .k { color: #6ee7b7; }
+.codeblock .s { color: #fde68a; }
+.codeblock .c { color: #7c8aa0; font-style: italic; }
 .codeblock .f { color: #8ec5ff; }
 
 .terminal {
   border-radius: 16px;
   overflow: hidden;
-  background: #1b1814;
-  border: 1px solid #2f2a23;
+  background: #0b1220;
+  border: 1px solid #1e293b;
 }
 
 .terminal__bar {
   display: flex;
   gap: 6px;
   padding: 0.7rem 0.9rem;
-  background: #24201b;
+  background: #111a2b;
 }
 
 .terminal__bar span {
@@ -765,7 +768,7 @@ kbd {
 .terminal pre {
   margin: 0;
   padding: 1rem 1.2rem 1.3rem;
-  color: #efe6d6;
+  color: #e2e8f0;
   font-size: 0.78rem;
   line-height: 1.6;
   overflow: auto;
@@ -775,7 +778,7 @@ kbd {
 .t-warn { color: #fbbf24; }
 .t-info { color: #67e8f9; }
 .t-ok { color: #4ade80; }
-.t-dim { color: #8c8273; }
+.t-dim { color: #7c8aa0; }
 
 .live-frame {
   border-radius: 18px;
@@ -1031,7 +1034,7 @@ kbd {
   margin-inline: auto;
   border: 6px solid var(--ink);
   border-radius: 24px;
-  background: #fbf7ef;
+  background: #f8fafc;
 }
 
 .compare__phone > div {
@@ -1050,18 +1053,18 @@ kbd {
   font-size: 44px;
   line-height: 1.05;
   white-space: nowrap;
-  color: #1d1a16;
+  color: #0f172a;
 }
 
 .broken-demo .ghost {
   margin-top: 14px;
   height: 160px;
   border-radius: 12px;
-  background: #e8e1d3;
+  background: #e2e8f0;
   display: grid;
   place-items: center;
   font: 500 13px var(--font-ui);
-  color: #7a7266;
+  color: #64748b;
 }
 
 .site-footer {
