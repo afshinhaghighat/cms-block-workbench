@@ -612,7 +612,7 @@
   margin-top: 0.6rem;
   padding: 0.55rem 0.8rem;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--cbw-warning) 9%, var(--cbw-surface));
+  background: var(--cbw-warning-bg);
   border: 1px solid color-mix(in srgb, var(--cbw-warning) 30%, transparent);
   font-family: var(--cbw-font-ui);
   font-size: 0.82rem;
