@@ -464,9 +464,9 @@
 .wb-diag__filters .sev-error { color: var(--err); }
 .wb-diag__filters .sev-warning { color: var(--warn); }
 .wb-diag__filters .sev-info { color: var(--info); }
-.wb-diag__filters button.sev-error[aria-pressed='true'] { background: var(--err); border-color: var(--err); color: #fff; }
-.wb-diag__filters button.sev-warning[aria-pressed='true'] { background: var(--warn); border-color: var(--warn); color: #fff; }
-.wb-diag__filters button.sev-info[aria-pressed='true'] { background: var(--info); border-color: var(--info); color: #fff; }
+.wb-diag__filters button.sev-error[aria-pressed='true'] { background: var(--err); border-color: var(--err); color: var(--on-status); }
+.wb-diag__filters button.sev-warning[aria-pressed='true'] { background: var(--warn); border-color: var(--warn); color: var(--on-status); }
+.wb-diag__filters button.sev-info[aria-pressed='true'] { background: var(--info); border-color: var(--info); color: var(--on-status); }
 
 .wb-diag__list {
   display: grid;
@@ -508,7 +508,7 @@
   align-self: start;
   padding: 0.1em 0.5em;
   border-radius: 6px;
-  color: #fff;
+  color: var(--on-status);
   font: 700 0.66rem var(--font-ui);
   letter-spacing: 0.06em;
   text-transform: uppercase;

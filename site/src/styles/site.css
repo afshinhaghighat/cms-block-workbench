@@ -15,6 +15,7 @@
   --warn: #a16207;
   --err: #b91c1c;
   --info: #1d4ed8;
+  --on-status: #ffffff;
   --shadow: 0 1px 0 rgb(15 23 42 / 0.04), 0 18px 40px -24px rgb(15 23 42 / 0.35);
   --font-display: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -36,6 +37,16 @@
     --accent-2: #6ee7b7;
     --accent-ink: #052e22;
     --accent-soft: #0b3b2e;
+  --ok: #4ade80;
+  --warn: #facc15;
+  --err: #f87171;
+  --info: #60a5fa;
+  --on-status: #0b1220;
+    --ok: #4ade80;
+    --warn: #facc15;
+    --err: #f87171;
+    --info: #60a5fa;
+    --on-status: #0b1220;
     --shadow: 0 1px 0 rgb(0 0 0 / 0.2), 0 18px 40px -24px rgb(0 0 0 / 0.8);
     color-scheme: dark;
   }
@@ -53,6 +64,11 @@
   --accent-2: #6ee7b7;
   --accent-ink: #052e22;
   --accent-soft: #0b3b2e;
+  --ok: #4ade80;
+  --warn: #facc15;
+  --err: #f87171;
+  --info: #60a5fa;
+  --on-status: #0b1220;
   --shadow: 0 1px 0 rgb(0 0 0 / 0.2), 0 18px 40px -24px rgb(0 0 0 / 0.8);
   color-scheme: dark;
 }
@@ -692,7 +708,7 @@ kbd {
   font: 700 0.7rem var(--font-ui);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--on-status);
 }
 
 .sev--error { background: var(--err); }
