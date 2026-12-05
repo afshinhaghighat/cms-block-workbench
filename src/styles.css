@@ -7,9 +7,9 @@
  */
 
 .cbw-page {
-  --cbw-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --cbw-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --cbw-font-ui: 'DM Sans', 'Inter', system-ui, sans-serif;
+  --cbw-font-display: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cbw-font-body: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cbw-font-ui: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --cbw-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --cbw-paper: #f8fafc;
