@@ -115,6 +115,7 @@
   },
   "devDependencies": {
     "@astrojs/react": "^7.1.9",
+    "@lucide/astro": "^1.88.0",
     "@playwright/test": "^1.63.0",
     "@storybook/addon-docs": "^11.0.2",
     "@storybook/react-vite": "^11.0.2",
