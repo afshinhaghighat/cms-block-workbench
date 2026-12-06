@@ -7,27 +7,27 @@
  */
 
 .cbw-page {
-  --cbw-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --cbw-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --cbw-font-ui: 'DM Sans', 'Inter', system-ui, sans-serif;
+  --cbw-font-display: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cbw-font-body: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cbw-font-ui: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --cbw-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --cbw-paper: #fbf7ef;
+  --cbw-paper: #f8fafc;
   --cbw-surface: #ffffff;
-  --cbw-ink: #1d1a16;
-  --cbw-ink-soft: #5b544a;
-  --cbw-rule: #e4dccd;
-  --cbw-accent: #c2410c;
+  --cbw-ink: #0f172a;
+  --cbw-ink-soft: #475569;
+  --cbw-rule: #e2e8f0;
+  --cbw-accent: #047857;
   --cbw-accent-ink: #ffffff;
-  --cbw-ink-bg: #1d1a16;
-  --cbw-ink-fg: #f6efe2;
+  --cbw-ink-bg: #0f172a;
+  --cbw-ink-fg: #f1f5f9;
 
   --cbw-info: #1d4ed8;
   --cbw-info-bg: #eaf0ff;
   --cbw-success: #15803d;
   --cbw-success-bg: #e8f6ec;
   --cbw-warning: #a16207;
-  --cbw-warning-bg: #fdf4dc;
+  --cbw-warning-bg: #fefce8;
   --cbw-danger: #b91c1c;
   --cbw-danger-bg: #fdeaea;
 
@@ -612,7 +612,7 @@
   margin-top: 0.6rem;
   padding: 0.55rem 0.8rem;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--cbw-warning) 9%, var(--cbw-surface));
+  background: var(--cbw-warning-bg);
   border: 1px solid color-mix(in srgb, var(--cbw-warning) 30%, transparent);
   font-family: var(--cbw-font-ui);
   font-size: 0.82rem;

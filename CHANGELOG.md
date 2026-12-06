@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/). Diagnostic codes are part of the public API: a code never changes meaning within a major version.
 
+## [Unreleased]
+
+### Changed
+
+- Demo: refreshed color palette (slate and emerald) and typography (Roboto) across the site, workbench and Storybook.
+- Default block styles now use a slate and emerald palette with Roboto. The `--cbw-*` custom properties are unchanged, so existing themes keep working.
+
 ## [1.0.0] - 2026-12-04
 
 ### Added
