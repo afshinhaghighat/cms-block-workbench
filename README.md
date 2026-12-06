@@ -202,6 +202,12 @@ npm run validate:fixtures
 * Inline markup is intentionally small (bold, italic, code, links). Map CMS rich text to its own block.
 * The demo’s JSON editor is a textarea with a line gutter, not a full code editor.
 
+## Credits
+
+Icons come from [Lucide](https://lucide.dev) (ISC license): the site uses `@lucide/astro`, and the
+callout and media placeholder icons are Lucide paths inlined in the React renderers, so the package adds no
+icon dependency.
+
 ## License
 
 [MIT](LICENSE) © [Afshin Haghighatnia](https://afshin.dev)

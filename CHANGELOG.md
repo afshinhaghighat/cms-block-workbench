@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Demo: refreshed color palette (slate and emerald) and typography (Roboto) across the site, workbench and Storybook.
 - Default block styles now use a slate and emerald palette with Roboto. The `--cbw-*` custom properties are unchanged, so existing themes keep working.
+- Callout tone icons and the media placeholder icon are now Lucide icons (inlined, no new dependency).
+- Demo: site icons now come from Lucide.
 
 ## [1.0.0] - 2026-12-04
 
