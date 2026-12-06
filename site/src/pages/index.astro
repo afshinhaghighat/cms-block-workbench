@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Braces, FileJson, ImageOff, LayoutTemplate, MonitorSmartphone, TriangleAlert } from '@lucide/astro';
 import Workbench from '../components/Workbench';
 import { BlockPage } from '../../../src/react/index';
 import { DIAGNOSTIC_CODES, defaultRegistry, validateDocument } from '../../../src/index';
@@ -28,12 +29,12 @@ const quoteResult = validateDocument(quoteDocument, { registry: quoteRegistry })
 const terminal = cliOutput(['long-german-title', 'unknown-block']);
 
 const features = [
-  { icon: 'M4 4h16v4H4zM4 10h7v10H4zm9 0h7v4h-7zm0 6h7v4h-7z', title: 'Four editorial blocks', text: 'Hero, text, cards and callout, each with a Zod schema, defaults and a React renderer.' },
-  { icon: 'M3 5h18v2H3zm0 6h12v2H3zm0 6h18v2H3z', title: 'Versioned JSON fixtures', text: 'Seeded stress cases live in fixtures/v1 and v2. Old documents migrate in memory.' },
-  { icon: 'M12 2 1 21h22L12 2Zm1 15h-2v-2h2v2Zm0-4h-2V9h2v4Z', title: 'Stable diagnostics', text: `${codeCount} documented codes with editor-friendly messages, hints and JSON paths.` },
-  { icon: 'M4 6h10v12H4zM16 9h4v9h-4z', title: 'Two widths at once', text: 'Container queries render the same markup as phone and desktop side by side.' },
-  { icon: 'M21 5v14H3V5h18Zm-2 2H5v10h14V7Zm-4.5 5.5-3 3.9-2.1-2.6L6.5 16h11l-3-3.5Z', title: 'Visible fallbacks', text: 'Unknown blocks, bad content, missing media and crashes get placeholders, never a blank page.' },
-  { icon: 'M8 3a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1v-2H8v-5a2 2 0 0 0-2-2 2 2 0 0 0 2-2V5h1V3H8Zm8 0a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1v-2h1v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5h-1V3h1Z', title: 'CLI, JSON Schema, Storybook', text: 'Validate fixtures in CI, get autocompletion in VS Code, browse every block in Storybook.' },
+  { icon: LayoutTemplate, title: 'Four editorial blocks', text: 'Hero, text, cards and callout, each with a Zod schema, defaults and a React renderer.' },
+  { icon: FileJson, title: 'Versioned JSON fixtures', text: 'Seeded stress cases live in fixtures/v1 and v2. Old documents migrate in memory.' },
+  { icon: TriangleAlert, title: 'Stable diagnostics', text: `${codeCount} documented codes with editor-friendly messages, hints and JSON paths.` },
+  { icon: MonitorSmartphone, title: 'Two widths at once', text: 'Container queries render the same markup as phone and desktop side by side.' },
+  { icon: ImageOff, title: 'Visible fallbacks', text: 'Unknown blocks, bad content, missing media and crashes get placeholders, never a blank page.' },
+  { icon: Braces, title: 'CLI, JSON Schema, Storybook', text: 'Validate fixtures in CI, get autocompletion in VS Code, browse every block in Storybook.' },
 ];
 ---
 <Base
@@ -86,7 +87,7 @@ const features = [
       <ul class="features">
         {features.map((f) => (
           <li class="feature">
-            <span class="feature__icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d={f.icon} /></svg></span>
+            <span class="feature__icon"><f.icon size={20} aria-hidden="true" /></span>
             <h3>{f.title}</h3>
             <p>{f.text}</p>
           </li>
