@@ -202,6 +202,10 @@ npm run validate:fixtures
 * Inline markup is intentionally small (bold, italic, code, links). Map CMS rich text to its own block.
 * The demo’s JSON editor is a textarea with a line gutter, not a full code editor.
 
+## Changelog and versions
+
+Every merged change is logged in [CHANGELOG.md](CHANGELOG.md), and each version is tagged with a [GitHub release](https://github.com/afshinhaghighat/cms-block-workbench/releases). Fixes are patch releases and new features are minor releases; while the version is 0.x, a breaking change is a minor release marked **Breaking:** in the changelog. Each pull request adds a changeset (`npx changeset`); see [RELEASING.md](RELEASING.md).
+
 ## License
 
 [MIT](LICENSE) © [Afshin Haghighatnia](https://afshin.dev)
