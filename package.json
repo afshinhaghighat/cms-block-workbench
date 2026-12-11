@@ -1,6 +1,6 @@
 {
   "name": "@afshinhaghighat/cms-block-workbench",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Preview CMS editorial blocks against realistic content stress cases. Zod schemas, versioned JSON fixtures, stable editor-facing diagnostics and a React renderer with visible fallbacks for unknown blocks, malformed content and missing media.",
   "keywords": [
     "cms",
